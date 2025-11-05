@@ -1,0 +1,41 @@
+<h2>{{ titulo }}</h2>
+
+<form [formGroup]="pessoaForm" (ngSubmit)="onSubmit()">
+  
+  <div>
+    <label for="nome">Nome:</label>
+    <input id="nome" type="text" formControlName="nome" placeholder="Seu nome completo">
+    <div *ngIf="f['nome'].invalid && (f['nome'].dirty || f['nome'].touched)" style="color: red; font-size: 0.9em;">
+      <div *ngIf="f['nome'].errors?.['required']">Nome é obrigatório.</div>
+      <div *ngIf="f['nome'].errors?.['minlength']">Nome deve ter no mínimo 3 caracteres.</div>
+    </div>
+  </div>
+  
+  <div>
+    <label for="idade">Idade:</label>
+    <input id="idade" type="number" formControlName="idade" placeholder="Sua idade">
+    <div *ngIf="f['idade'].invalid && (f['idade'].dirty || f['idade'].touched)" style="color: red; font-size: 0.9em;">
+      <div *ngIf="f['idade'].errors?.['required']">Idade é obrigatória.</div>
+      <div *ngIf="f['idade'].errors?.['min'] || f['idade'].errors?.['max']">A idade deve ser entre 1 e 120 anos.</div>
+    </div>
+  </div>
+
+  <div>
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email" placeholder="seu@email.com">
+    <div *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)" style="color: red; font-size: 0.9em;">
+      <div *ngIf="f['email'].errors?.['required']">Email é obrigatório.</div>
+      <div *ngIf="f['email'].errors?.['email']">Formato de email inválido.</div>
+    </div>
+  </div>
+
+  <br>
+  
+  <button type="submit" [disabled]="pessoaForm.invalid">
+    {{ isEditMode ? 'Salvar Edição' : 'Cadastrar' }}
+  </button>
+  
+  <button type="button" [routerLink]="['/pessoas']" style="margin-left: 10px;">
+    Cancelar / Voltar
+  </button>
+</form>

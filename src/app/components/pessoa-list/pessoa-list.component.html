@@ -1,0 +1,43 @@
+<h2>📝 Cadastro de Pessoas</h2>
+
+<!-- routerLink aqui funciona porque o componente importa o RouterModule -->
+<button [routerLink]="['/pessoas/nova']">
+  + Nova Pessoa
+</button>
+
+<hr>
+
+<!-- Condição para mostrar se a lista está vazia -->
+<div *ngIf="pessoas.length === 0; else lista">
+  <p>Nenhuma pessoa cadastrada. Clique em "Nova Pessoa" para começar!</p>
+</div>
+
+<!-- Template da Tabela -->
+<ng-template #lista>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Email</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Loop *ngFor para iterar sobre a lista de pessoas -->
+      <tr *ngFor="let pessoa of pessoas">
+        <td>{{ pessoa.id }}</td>
+        <td>{{ pessoa.nome }}</td>
+        <td>{{ pessoa.idade }}</td>
+        <td>{{ pessoa.email }}</td>
+        <td>
+          <!-- Botão para editar, chama o método TS -->
+          <button (click)="editarPessoa(pessoa.id)" style="margin-right: 5px;">Editar</button>
+          <!-- Botão para excluir, chama o método TS -->
+          <button (click)="excluirPessoa(pessoa.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</ng-template>
